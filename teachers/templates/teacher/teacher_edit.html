@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Teacher Edit{% endblock %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Teacher</title>
+</head>
+
+<body>
+    <div class="container-sm">
+        <h1 class="mb-4">Student Edit</h1>
+        <a href="{% url 'teacher_list' %}" class="button-link">Teacher List</a>
+        <form method="post" class="form-container">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="mt-3">
+                <button type="submit" class="button-link">Save</button>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>
+{% endblock %}
